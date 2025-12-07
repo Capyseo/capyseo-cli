@@ -2,7 +2,7 @@
 
 **Command-line SEO analyzer** with AI-powered suggestions for any website or framework.
 
-![Capyseo CLI](../assets/banners/capyseo-cli-banner.png)
+![Capyseo CLI](assets/capyseo-cli-banner.png)
 
 [![npm version](https://img.shields.io/npm/v/@capyseo/cli.svg)](https://www.npmjs.com/package/@capyseo/cli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
