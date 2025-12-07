@@ -1,0 +1,59 @@
+{
+  "name": "@capyseo/cli",
+  "version": "0.1.0",
+  "description": "Command-line SEO analyzer with AI-powered suggestions",
+  "type": "module",
+  "license": "MIT",
+  "author": "Capyseo <hello@capyseo.dev>",
+  "homepage": "https://capyseo.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/capyseo/cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/capyseo/cli/issues"
+  },
+  "keywords": [
+    "seo",
+    "cli",
+    "analyzer",
+    "ai",
+    "sitemap",
+    "robots",
+    "meta-tags",
+    "lighthouse",
+    "core-web-vitals"
+  ],
+  "bin": {
+    "capyseo": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "bun build ./src/cli.ts --outdir ./dist --target node --external playwright",
+    "build:binary": "bun build ./src/cli.ts --compile --outfile capyseo --external playwright",
+    "dev": "bun --watch ./src/cli.ts",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@capyseo/core": "file:../capyseo-core",
+    "chalk": "^5.6.2",
+    "chokidar": "^4.0.0",
+    "commander": "^12.1.0",
+    "glob": "^11.0.0",
+    "ora": "^8.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "bun-types": "^1.1.0",
+    "typescript": "^5.7.0"
+  }
+}
