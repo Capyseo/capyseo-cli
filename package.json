@@ -27,11 +27,7 @@
   "bin": {
     "capyseo": "./dist/cli.js"
   },
-  "files": [
-    "dist",
-    "README.md",
-    "CHANGELOG.md"
-  ],
+  "files": ["dist", "README.md", "CHANGELOG.md"],
   "engines": {
     "node": ">=18"
   },
