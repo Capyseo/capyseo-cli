@@ -1,16 +1,13 @@
-import { ExitCodes } from './errors';
 import chalk from 'chalk';
+import { ExitCodes } from './errors';
 
 /**
  * Parse and validate a positive integer
  */
-export function parsePositiveInt(
-  value: string,
-  optionName: string
-): number {
-  const num = parseInt(value, 10);
+export function parsePositiveInt(value: string, optionName: string): number {
+  const num = Number.parseInt(value, 10);
 
-  if (isNaN(num)) {
+  if (Number.isNaN(num)) {
     console.error(chalk.red(`✗ Invalid ${optionName}: "${value}" is not a number`));
     process.exit(ExitCodes.VALIDATION_ERROR);
   }
@@ -26,13 +23,10 @@ export function parsePositiveInt(
 /**
  * Parse and validate a score (0-100)
  */
-export function parseScore(
-  value: string,
-  optionName: string
-): number {
-  const num = parseInt(value, 10);
+export function parseScore(value: string, optionName: string): number {
+  const num = Number.parseInt(value, 10);
 
-  if (isNaN(num)) {
+  if (Number.isNaN(num)) {
     console.error(chalk.red(`✗ Invalid ${optionName}: "${value}" is not a number`));
     process.exit(ExitCodes.VALIDATION_ERROR);
   }
@@ -48,10 +42,7 @@ export function parseScore(
 /**
  * Validate a URL
  */
-export function validateUrl(
-  value: string,
-  optionName: string
-): string {
+export function validateUrl(value: string, optionName: string): string {
   try {
     new URL(value);
     return value;
@@ -66,16 +57,16 @@ export function validateUrl(
  */
 export function parseSeverities(
   values: string[],
-  optionName: string
+  optionName: string,
 ): ('error' | 'warning' | 'info')[] {
   const valid = ['error', 'warning', 'info'] as const;
   const result: ('error' | 'warning' | 'info')[] = [];
 
   for (const value of values) {
     const lower = value.toLowerCase();
-    if (!valid.includes(lower as typeof valid[number])) {
+    if (!valid.includes(lower as (typeof valid)[number])) {
       console.error(
-        chalk.red(`✗ Invalid ${optionName}: "${value}" must be one of: ${valid.join(', ')}`)
+        chalk.red(`✗ Invalid ${optionName}: "${value}" must be one of: ${valid.join(', ')}`),
       );
       process.exit(ExitCodes.VALIDATION_ERROR);
     }
@@ -88,13 +79,10 @@ export function parseSeverities(
 /**
  * Validate priority (0.0-1.0)
  */
-export function parsePriority(
-  value: string,
-  optionName: string
-): string {
-  const num = parseFloat(value);
+export function parsePriority(value: string, optionName: string): string {
+  const num = Number.parseFloat(value);
 
-  if (isNaN(num)) {
+  if (Number.isNaN(num)) {
     console.error(chalk.red(`✗ Invalid ${optionName}: "${value}" is not a number`));
     process.exit(ExitCodes.VALIDATION_ERROR);
   }
@@ -110,16 +98,11 @@ export function parsePriority(
 /**
  * Validate changefreq for sitemaps
  */
-export function parseChangeFreq(
-  value: string,
-  optionName: string
-): string {
+export function parseChangeFreq(value: string, optionName: string): string {
   const valid = ['always', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'never'];
 
   if (!valid.includes(value.toLowerCase())) {
-    console.error(
-      chalk.red(`✗ Invalid ${optionName}: must be one of: ${valid.join(', ')}`)
-    );
+    console.error(chalk.red(`✗ Invalid ${optionName}: must be one of: ${valid.join(', ')}`));
     process.exit(ExitCodes.VALIDATION_ERROR);
   }
 

@@ -1,11 +1,9 @@
-import { Command } from 'commander';
 import { writeFile } from 'node:fs/promises';
+import { Command } from 'commander';
 import { crawlDirectory, crawlUrl } from '../utils/crawler';
-import { handleError, success, ExitCodes } from '../utils/errors';
+import { ExitCodes, handleError, success } from '../utils/errors';
 
-export const generateCommand = new Command('generate').description(
-  'Generate SEO assets'
-);
+export const generateCommand = new Command('generate').description('Generate SEO assets');
 
 generateCommand
   .command('sitemap')
@@ -28,9 +26,7 @@ generateCommand
 
       console.log(`Crawling ${target}...`);
 
-      const { urls } = isUrl
-        ? await crawlUrl(target, 1000)
-        : await crawlDirectory(target);
+      const { urls } = isUrl ? await crawlUrl(target, 1000) : await crawlDirectory(target);
 
       console.log(`Found ${urls.length} pages`);
 
@@ -40,9 +36,7 @@ generateCommand
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
   .map((url) => {
-    const path = url
-      .replace(/\/index\.html$/, '/')
-      .replace(/\.html$/, '');
+    const path = url.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
     return `  <url>
     <loc>${origin}${path}</loc>
     <lastmod>${today}</lastmod>
@@ -94,7 +88,7 @@ generateCommand
         lines.push('', `Sitemap: ${options.sitemap}`);
       }
 
-      await writeFile(options.output, lines.join('\n') + '\n');
+      await writeFile(options.output, `${lines.join('\n')}\n`);
       success(`robots.txt generated: ${options.output}`);
     } catch (error) {
       handleError(error, 'generating robots.txt');
@@ -154,9 +148,7 @@ generateCommand
       console.log('\nContent Analysis:');
       const analysis = await ai.analyzeContent(text);
       console.log(`  Primary Keyword: ${analysis.primaryKeyword}`);
-      console.log(
-        `  Secondary Keywords: ${analysis.secondaryKeywords.join(', ')}`
-      );
+      console.log(`  Secondary Keywords: ${analysis.secondaryKeywords.join(', ')}`);
       console.log(`  Readability Score: ${analysis.readabilityScore}/100`);
 
       if (analysis.contentGaps.length > 0) {

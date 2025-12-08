@@ -7,10 +7,7 @@ import { watchCommand } from './commands/watch';
 
 const program = new Command();
 
-program
-  .name('capyseo')
-  .description('Framework-agnostic AI-powered SEO toolkit')
-  .version('0.1.0');
+program.name('capyseo').description('Framework-agnostic AI-powered SEO toolkit').version('0.1.0');
 
 program.addCommand(analyzeCommand);
 program.addCommand(generateCommand);

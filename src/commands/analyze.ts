@@ -1,17 +1,22 @@
-import { Command } from 'commander';
 import { writeFile } from 'node:fs/promises';
-import { SEOAnalyzer, GRADING_PROFILES, type SEOReport, type GradingProfileName } from '@capyseo/core';
+import {
+  GRADING_PROFILES,
+  type GradingProfileName,
+  SEOAnalyzer,
+  type SEOReport,
+} from '@capyseo/core';
 import {
   consoleReporter,
+  csvReporter,
+  htmlReporter,
   jsonReporter,
   sarifReporter,
-  htmlReporter,
-  csvReporter,
 } from '@capyseo/core/reporters';
+import { Command } from 'commander';
 import ora from 'ora';
-import { crawlDirectory, crawlUrl } from '../utils/crawler';
 import { loadConfig } from '../utils/config';
-import { handleError, ExitCodes } from '../utils/errors';
+import { crawlDirectory, crawlUrl } from '../utils/crawler';
+import { ExitCodes, handleError } from '../utils/errors';
 import { parsePositiveInt, parseScore } from '../utils/validation';
 
 export const analyzeCommand = new Command('analyze')
@@ -20,16 +25,12 @@ export const analyzeCommand = new Command('analyze')
   .option('--ai', 'Enable AI-powered suggestions')
   .option(
     '--ai-provider <provider>',
-    'AI provider: gemini, openai, anthropic, ollama (auto-detected from env)'
+    'AI provider: gemini, openai, anthropic, ollama (auto-detected from env)',
   )
   .option('--ai-model <model>', 'AI model to use (provider-specific)')
   .option('--ci', 'CI mode: exit with error code if score below minimum')
   .option('--min-score <number>', 'Minimum acceptable score', '0')
-  .option(
-    '--format <format>',
-    'Output format: console, json, sarif, html, csv',
-    'console'
-  )
+  .option('--format <format>', 'Output format: console, json, sarif, html, csv', 'console')
   .option('-o, --output <path>', 'Output file path')
   .option('--max-pages <number>', 'Maximum pages to analyze', '100')
   .option('--no-live', 'Disable live HTTP checks for links/security')
@@ -38,7 +39,7 @@ export const analyzeCommand = new Command('analyze')
   .option(
     '--profile <profile>',
     'Grading profile: casual (lenient), strict (balanced), enterprise (demanding)',
-    'strict'
+    'strict',
   )
   .action(async (target, options) => {
     // Validate options before starting
@@ -125,21 +126,17 @@ export const analyzeCommand = new Command('analyze')
 
       // CI mode
       if (options.ci) {
-        const avgScore =
-          reports.reduce((sum, r) => sum + r.score, 0) / reports.length;
+        const avgScore = reports.reduce((sum, r) => sum + r.score, 0) / reports.length;
 
         if (avgScore < minScore) {
-          console.error(
-            `\nScore ${avgScore.toFixed(1)} is below minimum ${minScore}`
-          );
+          console.error(`\nScore ${avgScore.toFixed(1)} is below minimum ${minScore}`);
           process.exit(ExitCodes.SCORE_BELOW_MIN);
         }
 
         // Check for errors if configured
         const errorCount = reports.reduce(
-          (sum, r) =>
-            sum + r.issues.filter((i) => i.severity === 'error').length,
-          0
+          (sum, r) => sum + r.issues.filter((i) => i.severity === 'error').length,
+          0,
         );
 
         if (config?.ci?.failOn?.includes('error') && errorCount > 0) {

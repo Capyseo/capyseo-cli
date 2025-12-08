@@ -1,7 +1,7 @@
-import type { CapyseoConfig } from '@capyseo/core';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import type { CapyseoConfig } from '@capyseo/core';
 
 const CONFIG_FILES = [
   'capyseo.config.ts',
@@ -10,9 +10,7 @@ const CONFIG_FILES = [
   '.capyseorc.json',
 ];
 
-export async function loadConfig(
-  configPath?: string
-): Promise<CapyseoConfig | null> {
+export async function loadConfig(configPath?: string): Promise<CapyseoConfig | null> {
   const cwd = process.cwd();
 
   // If explicit path provided

@@ -1,8 +1,8 @@
-import { Command } from 'commander';
 import { readFile } from 'node:fs/promises';
-import { watch } from 'chokidar';
 import { SEOAnalyzer } from '@capyseo/core';
 import { consoleReporter } from '@capyseo/core/reporters';
+import { watch } from 'chokidar';
+import { Command } from 'commander';
 import { loadConfig } from '../utils/config';
 
 export const watchCommand = new Command('watch')
@@ -22,7 +22,7 @@ export const watchCommand = new Command('watch')
     console.log(`Watching ${directory} for HTML changes...`);
     console.log('Press Ctrl+C to stop\n');
 
-    const debounceTime = parseInt(options.debounce);
+    const debounceTime = Number.parseInt(options.debounce);
     const pending = new Map<string, NodeJS.Timeout>();
 
     const analyzeFile = async (path: string) => {
@@ -44,8 +44,9 @@ export const watchCommand = new Command('watch')
 
     watcher.on('change', (path) => {
       // Debounce
-      if (pending.has(path)) {
-        clearTimeout(pending.get(path)!);
+      const existingTimeout = pending.get(path);
+      if (existingTimeout) {
+        clearTimeout(existingTimeout);
       }
 
       pending.set(
@@ -54,7 +55,7 @@ export const watchCommand = new Command('watch')
           pending.delete(path);
           console.log(`\nFile changed: ${path}`);
           analyzeFile(path);
-        }, debounceTime)
+        }, debounceTime),
       );
     });
 

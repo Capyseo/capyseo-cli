@@ -1,5 +1,5 @@
+import { access, writeFile } from 'node:fs/promises';
 import { Command } from 'commander';
-import { writeFile, access } from 'node:fs/promises';
 import { handleError, success, warn } from '../utils/errors';
 
 export const initCommand = new Command('init')
@@ -11,7 +11,7 @@ export const initCommand = new Command('init')
       const ext = options.typescript ? 'ts' : 'js';
       const filename = `capyseo.config.${ext}`;
 
-    const config = `${options.typescript ? '// @ts-check\n' : ''}/** @type {import('@capyseo/core').CapyseoConfig} */
+      const config = `${options.typescript ? '// @ts-check\n' : ''}/** @type {import('@capyseo/core').CapyseoConfig} */
 ${options.typescript ? 'const config: import("@capyseo/core").CapyseoConfig = ' : 'export default '}{
   // Rules configuration
   rules: {

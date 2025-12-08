@@ -1,15 +1,15 @@
-import { glob } from 'glob';
-import { readFile } from 'fs/promises';
-import { join } from 'path';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import {
-  parseSitemap,
-  discoverSitemap,
-  parseRobotsTxt,
-  RobotsChecker,
   JSRenderer,
-  isPlaywrightAvailable,
   type JSRendererOptions,
+  RobotsChecker,
+  discoverSitemap,
+  isPlaywrightAvailable,
+  parseRobotsTxt,
+  parseSitemap,
 } from '@capyseo/core';
+import { glob } from 'glob';
 
 export interface CrawlResult {
   urls: string[];
@@ -45,11 +45,9 @@ export async function crawlDirectory(dir: string): Promise<CrawlResult> {
     ignore: ['node_modules/**', '**/node_modules/**'],
   });
 
-  const urls = files.map((f) => '/' + f.replace(/\\/g, '/'));
+  const urls = files.map((f) => `/${f.replace(/\\/g, '/')}`);
 
-  const fetcher = async (
-    url: string
-  ): Promise<{ html: string; headers?: Headers }> => {
+  const fetcher = async (url: string): Promise<{ html: string; headers?: Headers }> => {
     const filePath = join(dir, url);
     const html = await readFile(filePath, 'utf-8');
     return { html };
@@ -58,10 +56,7 @@ export async function crawlDirectory(dir: string): Promise<CrawlResult> {
   return { urls, fetcher };
 }
 
-export async function crawlUrl(
-  baseUrl: string,
-  options: CrawlOptions = {}
-): Promise<CrawlResult> {
+export async function crawlUrl(baseUrl: string, options: CrawlOptions = {}): Promise<CrawlResult> {
   const {
     maxPages = 50,
     useSitemap = true,
@@ -78,7 +73,7 @@ export async function crawlUrl(
   if (spa) {
     if (!(await isPlaywrightAvailable())) {
       throw new Error(
-        'SPA mode requires Playwright. Install with: bun add playwright && bunx playwright install chromium'
+        'SPA mode requires Playwright. Install with: bun add playwright && bunx playwright install chromium',
       );
     }
     jsRenderer = new JSRenderer({
@@ -115,10 +110,7 @@ export async function crawlUrl(
 
         // Use robots.txt crawl delay if higher
         if (robotsChecker.crawlDelay !== undefined) {
-          effectiveCrawlDelay = Math.max(
-            crawlDelay,
-            robotsChecker.crawlDelay * 1000
-          );
+          effectiveCrawlDelay = Math.max(crawlDelay, robotsChecker.crawlDelay * 1000);
         }
       }
     } catch {
@@ -173,7 +165,9 @@ export async function crawlUrl(
 
   // Crawl loop
   while (toVisit.length > 0 && urls.length < maxPages) {
-    const { url, depth } = toVisit.shift()!;
+    const item = toVisit.shift();
+    if (!item) continue;
+    const { url, depth } = item;
 
     // Normalize URL
     let normalizedUrl: string;
@@ -235,9 +229,10 @@ export async function crawlUrl(
 
       // Extract internal links
       const linkRegex = /href=["']([^"'#]+)["']/g;
-      let match;
+      let match: RegExpExecArray | null = null;
+      match = linkRegex.exec(html);
 
-      while ((match = linkRegex.exec(html)) !== null) {
+      while (match !== null) {
         const href = match[1];
 
         // Skip non-navigable links
@@ -261,7 +256,7 @@ export async function crawlUrl(
             if (!inboundLinks.has(linkPath)) {
               inboundLinks.set(linkPath, new Set());
             }
-            inboundLinks.get(linkPath)!.add(pathname);
+            inboundLinks.get(linkPath)?.add(pathname);
 
             // Add to crawl queue if not visited
             if (!visited.has(linkUrl.href)) {
@@ -269,8 +264,10 @@ export async function crawlUrl(
             }
           }
         } catch {
-          // Invalid URL, skip
+          // Ignore invalid URLs
         }
+
+        match = linkRegex.exec(html);
       }
 
       // Apply crawl delay
@@ -290,9 +287,7 @@ export async function crawlUrl(
   // Create new renderer for fetcher if in SPA mode (lazy init)
   const createSpaFetcher = spa;
 
-  const fetcher = async (
-    pathname: string
-  ): Promise<{ html: string; headers?: Headers }> => {
+  const fetcher = async (pathname: string): Promise<{ html: string; headers?: Headers }> => {
     const cached = htmlCache.get(pathname);
     if (cached) {
       return cached;
