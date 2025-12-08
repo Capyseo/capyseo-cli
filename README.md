@@ -739,6 +739,15 @@ capyseo analyze ./dist --no-live
 
 ---
 
+## Support
+
+- 📖 **[Documentation](https://capyseo.dev/docs/cli)**
+- ✉️ **[Email](mailto:chill@capyseo.dev)**
+- 💬 **[Discussions](https://github.com/Capyseo/cli/discussions)**
+- 🐛 **[Issues](https://github.com/Capyseo/cli/issues)**
+
+---
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and guidelines.
