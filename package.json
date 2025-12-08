@@ -36,8 +36,8 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "bun build ./src/cli.ts --outdir ./dist --target node --external playwright",
-    "build:binary": "bun build ./src/cli.ts --compile --outfile capyseo --external playwright",
+    "build": "bun build ./src/cli.ts --outdir ./dist --target node --external playwright --external playwright-core --external chromium-bidi",
+    "build:binary": "bun build ./src/cli.ts --compile --outfile capyseo --external playwright --external playwright-core --external chromium-bidi",
     "dev": "bun --watch ./src/cli.ts",
     "lint": "biome check .",
     "format": "biome format --write .",
