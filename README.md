@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js)](https://nodejs.org)
 
-**[Documentation](https://capyseo.dev/docs/cli)** · **[GitHub](https://github.com/Capyseo/cli)** · **[Report Issue](https://github.com/Capyseo/cli/issues)**
+**[Documentation](https://capyseo.dev/docs/cli)** · **[GitHub](https://github.com/Capyseo/capyseo-cli)** · **[Report Issue](https://github.com/Capyseo/capyseo-cli/issues)**
 
 **Part of the [Capyseo](https://capyseo.dev) toolkit.**
 
@@ -734,8 +734,8 @@ capyseo analyze ./dist --no-live
 
 | Package | Description |
 |---------|-------------|
-| [@capyseo/core](https://github.com/capyseo/core) | Core analysis engine (programmatic API) |
-| [@capyseo/sveltekit](https://github.com/capyseo/adapter-sveltekit) | SvelteKit integration with Vite plugin & hooks |
+| [@capyseo/core](https://github.com/Capyseo/capyseo-core) | Core analysis engine (programmatic API) |
+| [@capyseo/sveltekit](https://github.com/Capyseo/capyseo-sveltekit) | SvelteKit integration with Vite plugin & hooks |
 
 ---
 
@@ -743,8 +743,8 @@ capyseo analyze ./dist --no-live
 
 - 📖 **[Documentation](https://capyseo.dev/docs/cli)**
 - ✉️ **[Email](mailto:chill@capyseo.dev)**
-- 💬 **[Discussions](https://github.com/Capyseo/cli/discussions)**
-- 🐛 **[Issues](https://github.com/Capyseo/cli/issues)**
+- 💬 **[Discussions](https://github.com/Capyseo/capyseo-cli/discussions)**
+- 🐛 **[Issues](https://github.com/Capyseo/capyseo-cli/issues)**
 
 ---
 
