@@ -45,7 +45,7 @@
     "chokidar": "^4.0.0",
     "commander": "^12.1.0",
     "glob": "^11.0.0",
-    "ora": "^8.1.0"
+    "ora": "^9.1.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.0",
